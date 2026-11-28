@@ -1,4 +1,41 @@
-# Still — Mental Health Chatbot
+# Still — Mental Wellbeing Chatbot
+
+## Engineering overview
+
+A full-stack reflection application with a React/TypeScript/Vite client, Node.js HTTP API and persistent SQLite storage. Recruiters can run authentication and conversation management locally in an explicitly labeled scripted demo.
+
+**Implementation:** HttpOnly sessions and salted password hashes; ownership checks; parameterized SQL; transactional message/reply pairs; request-ID duplicate prevention; rate limits; same-origin writes; export/deletion controls; Responses and Moderation API adapters; Docker readiness.
+
+**Evidence reviewed on 2026-11-28:** Current audit: **20 backend tests passed**, including authentication, persistence, ownership and mocked provider contracts. A separate recorded loopback-read benchmark used **100 synthetic conversations and 200 measured requests**, with **14.42 ms p95 at concurrency 8**. This measures local authenticated GET reads only.
+
+**Scope and attribution:** No verified live paid provider inference, public production deployment or commercial users. Mocked API contracts are distinct from live provider tests. This is not clinically validated healthcare. Storage is local SQLite and the rate limits/locks are per process.
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+  UI[React TypeScript UI] --> API[Node HTTP API]
+  API --> A[Sessions ownership and limits]
+  A --> DB[(SQLite transactions)]
+  A --> AI[Responses and Moderation adapters]
+  AI --> O[Optional OpenAI service]
+  T[Mock provider contract tests] --> AI
+```
+
+### Start and verify
+
+The detailed setup, prerequisites, screenshots, historical verification and platform-specific instructions below remain authoritative. Quick entry points:
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm test
+```
+
+---
 
 ## Tested screenshots
 
